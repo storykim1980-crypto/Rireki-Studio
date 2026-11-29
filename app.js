@@ -385,7 +385,7 @@ function buildYmdPicker(prefix, opt){
     ySel.appendChild(mk('年', '')); mSel.appendChild(mk('月', '')); dSel.appendChild(mk('日', ''));
     const yFirst = opt.desc ? opt.yMax : opt.yMin, yLast = opt.desc ? opt.yMin : opt.yMax, step = opt.desc ? -1 : 1;
     for (let y = yFirst; opt.desc ? y >= yLast : y <= yLast; y += step){
-      ySel.appendChild(mk(y + '年（' + toWareki(y, 7, 1) + '）', String(y)));  // 元号切り替え年は7/1時点の元号を併記
+      ySel.appendChild(mk(y + '年', String(y)));   // v2.53: 入力は西暦のみ（元号計算を不要に）
     }
     for (let m = 1; m <= 12; m++) mSel.appendChild(mk(m + '月', String(m)));
     const pad2 = (n)=> String(n).padStart(2, '0');
@@ -534,8 +534,7 @@ function yearOptions(sel, current){
   sel.append(h('option',{ value:'', text:'—' }));
   const nowY = new Date().getFullYear();
   for (let y = nowY; y >= YEAR_MIN; y--){
-    const label = y + '（' + toWareki(y,6,1) + '）';   // 年中6月時点の元号を併記
-    const op = h('option',{ value:String(y), text:label });
+    const op = h('option',{ value:String(y), text: y + '年' });   // v2.53: 入力は西暦のみ（元号計算を不要に）
     if (current === y) op.selected = true;
     sel.append(op);
   }
